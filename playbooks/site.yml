@@ -1,0 +1,6 @@
+- name: Deploy backend
+  hosts: web
+  become: true
+  roles:
+    - backend
+    - prometheus

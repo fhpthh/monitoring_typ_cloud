@@ -1,0 +1,18 @@
+---
+- name: Tạo thư mục deploy trên server
+  file:
+    path: /opt/fh-coffee
+    state: directory
+
+- name: Copy cấu hình (Compose và Env)
+  copy:
+    src: "{{ item }}"
+    dest: "/opt/fh-coffee/{{ item }}"
+  loop:
+    - docker-compose.yml
+    - .env
+
+- name: Pull image mới và khởi chạy Backend
+  command: docker-compose up -d --pull always
+  args:
+    chdir: /opt/fh-coffee

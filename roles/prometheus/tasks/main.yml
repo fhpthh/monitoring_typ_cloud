@@ -1,0 +1,24 @@
+---
+- name: Đảm bảo thư mục cấu hình tồn tại
+  file:
+    path: /etc/prometheus
+    state: directory
+    mode: '0755'
+
+- name: Đưa file cấu hình prometheus lên server
+  template:
+    src: prometheus.yml.j2
+    dest: /etc/prometheus/prometheus.yml
+
+- name: Xoá container Prometheus cũ (nếu tồn tại)
+  command: docker rm -f prometheus
+  ignore_errors: yes
+
+- name: Chạy Prometheus container
+  command: >
+    docker run -d
+    --name prometheus
+    --restart always
+    -p 9090:9090
+    -v /etc/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    prom/prometheus
